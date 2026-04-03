@@ -3,34 +3,451 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صفحتي الجديدة</title>
+  <title>التقرير المالي السنوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: 'Tajawal', sans-serif;
       background: #f8fafc;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .header {
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 900;
       color: #0f172a;
+    }
+    .header p {
+      margin: 8px 0 0;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3b82f6;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0.4; transform: scale(0.95); }
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .metric {
+      padding: 24px;
+    }
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      font-size: 24px;
+      font-weight: 700;
     }
-    .box {
-      background: white;
-      padding: 40px;
+    .trend {
+      background: #f8fafc;
+      color: #059669;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .metric h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .metric-value {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .metric-value strong {
+      font-size: 38px;
+      color: #1e293b;
+    }
+    .metric-value span {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .metric-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .metric-footer b {
+      color: #64748b;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      padding: 24px;
+    }
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 22px;
+      color: #1e293b;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 360px;
+    }
+    .pie-wrap {
+      position: relative;
+      height: 260px;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 8px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-name {
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .legend-value {
+      margin-right: auto;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .common {
+      padding: 24px;
+    }
+    .common p.sub {
+      margin: 8px 0 0;
+      color: #64748b;
+    }
+    .stack-bar {
+      height: 64px;
+      width: 100%;
+      display: flex;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      text-align: center;
-      max-width: 700px;
+      overflow: hidden;
+      margin-top: 28px;
+      box-shadow: inset 0 1px 2px rgba(15,23,42,0.08);
     }
-    h1 { margin-bottom: 10px; }
-    p { color: #475569; line-height: 1.8; }
+    .seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 6px;
+    }
+    .seg1 { width: 18.1%; background: #cbd5e1; color: #475569; }
+    .seg2 { width: 49.7%; background: #dbeafe; color: #1d4ed8; }
+    .seg3 { width: 32.2%; background: #10b981; color: #fff; }
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .note {
+      border-radius: 18px;
+      padding: 18px;
+      border-top: 4px solid;
+    }
+    .note h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .note p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .note.gray { background: #f8fafc; border-color: #cbd5e1; }
+    .note.gray h4 { color: #334155; }
+    .note.gray p { color: #475569; }
+    .note.blue { background: #eff6ff; border-color: #60a5fa; }
+    .note.blue h4 { color: #1e3a8a; }
+    .note.blue p { color: #2563eb; }
+    .note.green { background: #ecfdf5; border-color: #10b981; }
+    .note.green h4 { color: #065f46; }
+    .note.green p { color: #059669; }
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-main { grid-template-columns: 1fr; }
+      .notes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .legend-grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 28px; }
+      .metric-value strong { font-size: 32px; }
+      .seg { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>مرحبًا بك</h1>
-    <p>هذه صفحة HTML جديدة داخل GitHub Pages.</p>
+  <div class="container">
+    <header class="card header">
+      <div>
+        <h1>التقرير المالي السنوي</h1>
+        <p>شركة سفن لخدمات السيارات (Seven Auto Services)</p>
+      </div>
+      <div class="badge"><span class="dot"></span> أداء 2025 مقارنة بـ 2024</div>
+    </header>
+
+    <section class="grid-4">
+      <div class="card metric">
+        <div class="metric-top">
+          <div class="icon-box" style="background:#eff6ff;color:#2563eb;">﷼</div>
+          <div class="trend">+67.6%</div>
+        </div>
+        <h3>صافي المبيعات</h3>
+        <div class="metric-value"><strong>66.4M</strong><span>SAR</span></div>
+        <div class="metric-footer"><span>العام السابق:</span><b>39.6M</b></div>
+      </div>
+
+      <div class="card metric">
+        <div class="metric-top">
+          <div class="icon-box" style="background:#ecfdf5;color:#059669;">↑</div>
+          <div class="trend">+69.1%</div>
+        </div>
+        <h3>إجمالي الربح</h3>
+        <div class="metric-value"><strong>54.4M</strong><span>SAR</span></div>
+        <div class="metric-footer"><span>العام السابق:</span><b>32.2M</b></div>
+      </div>
+
+      <div class="card metric">
+        <div class="metric-top">
+          <div class="icon-box" style="background:#eef2ff;color:#4f46e5;">◔</div>
+          <div class="trend">+115.5%</div>
+        </div>
+        <h3>الربح التشغيلي</h3>
+        <div class="metric-value"><strong>22.5M</strong><span>SAR</span></div>
+        <div class="metric-footer"><span>العام السابق:</span><b>10.4M</b></div>
+      </div>
+
+      <div class="card metric">
+        <div class="metric-top">
+          <div class="icon-box" style="background:#faf5ff;color:#7c3aed;">▣</div>
+          <div class="trend">+101.8%</div>
+        </div>
+        <h3>صافي الدخل</h3>
+        <div class="metric-value"><strong>21.4M</strong><span>SAR</span></div>
+        <div class="metric-footer"><span>العام السابق:</span><b>10.6M</b></div>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card panel">
+        <h2>مقارنة المؤشرات الرئيسية (بالملايين)</h2>
+        <div class="chart-wrap">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <h2>توزيع المصروفات (2025)</h2>
+        <div class="pie-wrap">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="legend-color" style="background:#3b82f6"></span><span class="legend-name">الرواتب</span><span class="legend-value">43.6%</span></div>
+          <div class="legend-item"><span class="legend-color" style="background:#10b981"></span><span class="legend-name">الإيجار</span><span class="legend-value">15.7%</span></div>
+          <div class="legend-item"><span class="legend-color" style="background:#f59e0b"></span><span class="legend-name">مصروفات ما قبل التشغيل</span><span class="legend-value">8.5%</span></div>
+          <div class="legend-item"><span class="legend-color" style="background:#ef4444"></span><span class="legend-name">العمولات</span><span class="legend-value">7.8%</span></div>
+          <div class="legend-item"><span class="legend-color" style="background:#8b5cf6"></span><span class="legend-name">الإهلاك</span><span class="legend-value">6.9%</span></div>
+          <div class="legend-item"><span class="legend-color" style="background:#ec4899"></span><span class="legend-name">التسويق</span><span class="legend-value">4.7%</span></div>
+          <div class="legend-item"><span class="legend-color" style="background:#64748b"></span><span class="legend-name">أخرى</span><span class="legend-value">12.8%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card common">
+      <h2>التحليل الهيكلي للإيرادات (Common Size)</h2>
+      <p class="sub">أين يذهب كل 100 ريال من إيرادات الشركة لعام 2025؟</p>
+
+      <div class="stack-bar">
+        <div class="seg seg1">تكلفة مبيعات (18.1%)</div>
+        <div class="seg seg2">مصروفات (49.7%)</div>
+        <div class="seg seg3">صافي الربح (32.2%)</div>
+      </div>
+
+      <div class="notes">
+        <div class="note gray">
+          <h4>الكفاءة التشغيلية</h4>
+          <p>تكلفة البضاعة المباعة تمثل 18.1% فقط من الإيرادات، مما يعكس هامش ربح إجمالي قوي جداً (81.9%).</p>
+        </div>
+        <div class="note blue">
+          <h4>المصروفات والرواتب</h4>
+          <p>تستهلك المصروفات نصف الإيرادات تقريباً، والرواتب وحدها تستحوذ على 20.9% من إجمالي الإيرادات.</p>
+        </div>
+        <div class="note green">
+          <h4>الربحية النهائية</h4>
+          <p>يتبقى 32.2 ريال كصافي ربح من كل 100 ريال مبيعات، وهو تحسن ممتاز مقارنة بـ 26.7% في عام 2024.</p>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <script>
+    const barCtx = document.getElementById('barChart');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['المبيعات', 'إجمالي الربح', 'المصروفات', 'الربح التشغيلي', 'صافي الدخل'],
+        datasets: [
+          {
+            label: 'عام 2024',
+            data: [39.6, 32.2, 21.7, 10.4, 10.6],
+            backgroundColor: '#cbd5e1',
+            borderRadius: 6
+          },
+          {
+            label: 'عام 2025',
+            data: [66.4, 54.4, 31.9, 22.5, 21.4],
+            backgroundColor: '#3b82f6',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: {
+              font: { family: 'Tajawal', size: 13 }
+            }
+          },
+          tooltip: {
+            bodyFont: { family: 'Tajawal' },
+            titleFont: { family: 'Tajawal' },
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': ' + context.raw + ' مليون ريال';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: {
+              font: { family: 'Tajawal', size: 13 }
+            },
+            grid: { display: false }
+          },
+          y: {
+            ticks: {
+              font: { family: 'Tajawal', size: 13 },
+              callback: value => value + 'M'
+            },
+            grid: { color: '#e2e8f0' }
+          }
+        }
+      }
+    });
+
+    const pieCtx = document.getElementById('pieChart');
+    new Chart(pieCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['الرواتب', 'الإيجار', 'مصروفات ما قبل التشغيل', 'العمولات', 'الإهلاك', 'التسويق', 'أخرى'],
+        datasets: [{
+          data: [13.9, 5.0, 2.7, 2.5, 2.2, 1.5, 4.1],
+          backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#64748b'],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            bodyFont: { family: 'Tajawal' },
+            titleFont: { family: 'Tajawal' },
+            callbacks: {
+              label: function(context) {
+                return context.label + ': ' + context.raw + ' مليون ريال';
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
 </body>
 </html>
